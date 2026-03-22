@@ -17,6 +17,7 @@ id_rsa*
 
 # Ignore folders.
 .ssh
+.cache
 .storage
 .cloud
 .google.token
