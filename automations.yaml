@@ -1,17 +1,3 @@
-- id: '1636292424661'
-  alias: Zasílání infa
-  description: ''
-  trigger:
-  - platform: time
-    id: casovac
-    at: '15:45'
-  condition: []
-  action:
-  - device_id: 557cb94a3ddf00285c99fe0f9b332db4
-    domain: mobile_app
-    type: notify
-    message: Už je čas
-  mode: single
 - id: '1691251329784'
   alias: Zhasnutí světel ve sklepě po zhasnutí schodiště
   description: ''
@@ -138,7 +124,7 @@
     else:
     - metadata: {}
       data:
-        kelvin: 4500
+        color_temp_kelvin: 4500
         brightness_pct: 100
       action: light.turn_on
       target:
@@ -286,147 +272,6 @@
         target:
           entity_id: timer.schodiste_zhasnuti_svetla_zapnuteho_spinacem
   mode: restart
-- id: '1738859827721'
-  alias: Osvětlení po zapnutí TV večer
-  description: ''
-  triggers:
-  - device_id: c784c4fa7720c9643498f60ab644c23a
-    domain: media_player
-    entity_id: ad8206db8a9422805a2ca5a975c4217c
-    type: turned_on
-    trigger: device
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 15
-  conditions:
-  - type: is_illuminance
-    condition: device
-    device_id: 4792d196f0395f6f26fcedb6e52bec43
-    entity_id: e37b4578cbd50406551def834950635f
-    domain: sensor
-    below: 1000
-  actions:
-  - type: turn_on
-    device_id: 6aad35370f9aeaa2d05fb7e80863e7e6
-    entity_id: 1066cb659d815589ece4209082309c96
-    domain: light
-    brightness_pct: 100
-  mode: single
-- id: wled_reolink_person_vecer
-  alias: WLED pásek - Reolink person (večer) ON/OFF
-  description: ''
-  triggers:
-  - id: person_on_2s
-    entity_id: binary_sensor.dvorek_osoba
-    to: 'on'
-    for: 00:00:02
-    trigger: state
-  - id: person_off_3m
-    entity_id: binary_sensor.dvorek_osoba
-    to: 'off'
-    for: 00:03:00
-    trigger: state
-  conditions: []
-  actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id: person_on_2s
-      - condition: state
-        entity_id: input_boolean.svetla_povolene_automaticke_rozsveceni
-        state: 'on'
-      - condition: numeric_state
-        entity_id: sensor.balkon_senzor_osvetleni_osvetleni
-        below: 1000
-      sequence:
-      - target:
-          entity_id: light.wled
-        data:
-          brightness_pct: 100
-          rgbw_color:
-          - 255
-          - 255
-          - 255
-          - 255
-        action: light.turn_on
-      - target:
-          entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        action: input_boolean.turn_on
-    - conditions:
-      - condition: trigger
-        id: person_off_3m
-      - condition: state
-        entity_id: input_boolean.svetla_povolene_automaticke_rozsveceni
-        state: 'on'
-      - condition: state
-        entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: light.wled
-        action: light.turn_off
-      - target:
-          entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        action: input_boolean.turn_off
-  mode: single
-- id: wled_reolink_person_vecer
-  alias: WLED pásek - Reolink person (večer) ON/OFF
-  description: ''
-  triggers:
-  - id: person_on_2s
-    entity_id: binary_sensor.dvorek_osoba
-    to: 'on'
-    for: 00:00:02
-    trigger: state
-  - id: person_off_3m
-    entity_id: binary_sensor.dvorek_osoba
-    to: 'off'
-    for: 00:03:00
-    trigger: state
-  conditions: []
-  actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id: person_on_2s
-      - condition: state
-        entity_id: input_boolean.svetla_povolene_automaticke_rozsveceni
-        state: 'on'
-      - condition: numeric_state
-        entity_id: sensor.balkon_senzor_osvetleni_osvetleni
-        below: 1000
-      sequence:
-      - target:
-          entity_id: light.wled
-        data:
-          brightness_pct: 100
-          rgbw_color:
-          - 255
-          - 255
-          - 255
-          - 255
-        action: light.turn_on
-      - target:
-          entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        action: input_boolean.turn_on
-    - conditions:
-      - condition: trigger
-        id: person_off_3m
-      - condition: state
-        entity_id: input_boolean.svetla_povolene_automaticke_rozsveceni
-        state: 'on'
-      - condition: state
-        entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: light.wled
-        action: light.turn_off
-      - target:
-          entity_id: input_boolean.led_pasek_rozsvicen_kamerou
-        action: input_boolean.turn_off
-  mode: single
 - id: '1766074965807'
   alias: WLED pásek
   description: ''
@@ -464,7 +309,7 @@
         - person_on
       - condition: numeric_state
         entity_id: sensor.balkon_senzor_osvetleni_osvetleni
-        below: 50
+        below: 40
       sequence:
       - action: light.turn_on
         metadata: {}

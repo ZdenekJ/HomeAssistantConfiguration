@@ -27,3 +27,5 @@ www/
 blueprints/
 
 zigbee.db*
+
+.ha_run.lock
