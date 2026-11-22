@@ -2,7 +2,7 @@ substitutions:
   name: kuchyne-sporak-svitidlo
   friendly_name: "Světlo kuchyně - sporák"
 packages:
-  athom.mini-switch: !include templates/athom-mini-switch-with-button.yaml
+  - !include templates/sonoff-mini-r4-switch.yaml
 esphome:
   name_add_mac_suffix: false
 
