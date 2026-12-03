@@ -2,11 +2,8 @@ substitutions:
   name: kuchyne-sporak-svitidlo
   friendly_name: "Světlo kuchyně - sporák"
 packages:
-  device: !include templates/sonoff-mini-r4-switch-new.yaml
-  # DOČASNĚ jen pro první nahrání – pak smaž:
-  first_flash:
-    wifi:
-      use_address: 192.168.2.73   # aktuální IP Sonoffu
+  device: !include templates/sonoff-mini-r4-base.yaml
+  input: !include inputs/switch-toggle.yaml
 esphome:
   name_add_mac_suffix: false
 

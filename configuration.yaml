@@ -10,9 +10,6 @@ automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
 
-http:
-  server_port: 80
-
 recorder: !include recorder.yaml
 
 binary_sensor:
@@ -23,4 +20,4 @@ binary_sensor:
     before: sunrise
     before_offset: "01:00"
     unique_id: doba_mezi_zapadem_a_vychodem_slunce
-influxdb: !include influxdb.yaml
+# influxdb: !include influxdb.yaml # nove neni potřeba v konfiguraci

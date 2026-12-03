@@ -1,0 +1,18 @@
+# Vypínač: poloha určuje stav světla
+
+binary_sensor:
+  - platform: gpio
+    id: the_switch
+    name: "${friendly_name} Power Switch"
+    disabled_by_default: true
+    pin:
+      number: ${input_pin}
+      mode: INPUT_PULLUP
+      inverted: ${input_inverted}
+    filters:
+      - delayed_on: 50ms
+      - delayed_off: 50ms
+    on_press:
+      - light.turn_on: mini_relay
+    on_release:
+      - light.turn_off: mini_relay

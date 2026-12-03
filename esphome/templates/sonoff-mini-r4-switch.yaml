@@ -104,6 +104,6 @@ binary_sensor:
       number: GPIO0
       mode: INPUT_PULLUP
       inverted: false
-    name: ${friendly_name} Button
+    name: ${friendly_name} Device Button
     on_press:
       - switch.toggle: relay
